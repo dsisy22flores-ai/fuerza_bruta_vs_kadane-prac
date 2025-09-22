@@ -1,0 +1,47 @@
+import time
+import random
+
+# Algoritmo de Fuerza Bruta
+def fuerza_bruta(arr):
+    n = len(arr)
+    max_suma = float('-inf')
+    
+    for i in range(n):
+        for j in range(i, n):
+            suma_subarreglo = sum(arr[i:j+1])
+            max_suma = max(max_suma, suma_subarreglo)
+    
+    return max_suma
+
+# Algoritmo de Kadane
+def kadane(arr):
+    max_suma = arr[0]
+    suma_actual = arr[0]
+    
+    for i in range(1, len(arr)):
+        suma_actual = max(arr[i], suma_actual + arr[i])
+        max_suma = max(max_suma, suma_actual)
+    
+    return max_suma
+
+# Generar un arreglo grande para probar
+arr = [random.randint(-10, 10) for _ in range(1000)]  # Arreglo de 1000 elementos aleatorios
+
+# Medir el tiempo de ejecución de Fuerza Bruta
+start = time.time()
+resultado_fuerza_bruta = fuerza_bruta(arr)
+end = time.time()
+print("Resultado de Fuerza Bruta:", resultado_fuerza_bruta)
+print(f"Tiempo de ejecución de Fuerza Bruta: {end - start:.6f} segundos")
+
+# Medir el tiempo de ejecución de Kadane
+start = time.time()
+resultado_kadane = kadane(arr)
+end = time.time()
+print("Resultado de Kadane:", resultado_kadane)
+print(f"Tiempo de ejecución de Kadane: {end - start:.6f} segundos")
+
+
+# Resultado con Kadane
+resultado_kadane = kadane(arr)
+print("Resultado de Kadane:", resultado_kadane)  
